@@ -597,7 +597,7 @@ footer {
       <a href="index.html">Home</a>
       <a href="dojo-units.html">Dojo Units</a>
       <a href="dojo-pods.html">Dojo Pods</a>
-      <a href="hayati-6k.html">Hayati 6K Pods</a>
+      <a href="hayati-6k.html">Hayati 6K Units</a>
       <a href="ske-6k.html">SKE 6K</a>
       <a href="ultra-pods.html">Ultra Pods</a>
       <a href="ultra-units.html">Ultra Units</a>
@@ -753,7 +753,7 @@ function category(name) {
 function categoryLabel(type) {
   if (type === "unit") return "Dojo Unit";
   if (type === "pod") return "Dojo Pod";
-  if (type === "hayati") return "Hayati 6K Pod";
+  if (type === "hayati") return "Hayati 6K Unit";
   if (type === "ske") return "SKE 6K Bar";
   if (type === "ultraPod") return "Ultra 25K Pod";
   if (type === "ultraUnit") return "Ultra 25K Unit";
@@ -989,7 +989,7 @@ function renderBasket() {
 
     const hayatiLink = document.createElement("a");
     hayatiLink.href = "hayati-6k.html";
-    hayatiLink.textContent = "Shop Hayati 6K Pods →";
+    hayatiLink.textContent = "Shop Hayati 6K Units →";
 
     const skeLink = document.createElement("a");
     skeLink.href = "ske-6k.html";

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hayati Pro Max 6K Pods | Vapes4All</title>
+<title>Hayati Pro Max 6K Units | Vapes4All</title>
 
 <style>
 :root {
@@ -704,23 +704,23 @@ footer {
 </header>
 
 <main>
-  <div class="breadcrumb"><a href="index.html">Home</a> / Hayati 6K Pods</div>
+  <div class="breadcrumb"><a href="index.html">Home</a> / Hayati 6K Units</div>
 
   <section class="hero" aria-labelledby="pageTitle">
     <div class="hero-image">
-      <img src="images/hayati-6k/banana-ice.webp" alt="Hayati Pro Max 6K pods">
+      <img src="images/hayati-6k/banana-ice.webp" alt="Hayati Pro Max 6K units">
     </div>
 
     <div class="hero-copy">
       <span class="eyebrow">Choose your flavours</span>
-      <h1 id="pageTitle">Hayati Pro Max <span>6K Pods</span></h1>
+      <h1 id="pageTitle">Hayati Pro Max <span>6K Units</span></h1>
       <p class="hero-description">
-        Choose from all 88 flavours. Mix and match any flavours: any 2 pods for £12 or any 3 pods for £19.
+        Choose from all 88 flavours. Mix and match any flavours: any 2 units for £12 or any 3 units for £19.
       </p>
 
       <div class="hero-prices">
         <div class="price-panel">
-          <small>Single pod</small>
+          <small>Single unit</small>
           <strong>£6.99</strong>
         </div>
         <div class="price-panel deal">
@@ -746,7 +746,7 @@ footer {
     <div class="section-head">
       <div>
         <h2 id="flavoursTitle">Find your flavour</h2>
-        <p>Tap “Add +” for each pod you want. You can add the same flavour more than once.</p>
+        <p>Tap “Add +” for each unit you want. You can add the same flavour more than once.</p>
       </div>
       <span class="flavour-total">88 flavours</span>
     </div>
@@ -988,13 +988,13 @@ function updateBasketDisplay() {
     const triples = Math.floor(count / 3);
     const remainder = count % 3;
     heading.textContent =
-      count + (count === 1 ? " pod" : " pods") +
+      count + (count === 1 ? " unit" : " units") +
       (triples > 0
         ? " — " + triples + " triple deal" + (triples === 1 ? "" : "s") + " at £19"
         : "");
     message.textContent =
       remainder === 0
-        ? "Group of 3 priced at £19. Add more pods to build another deal."
+        ? "Group of 3 priced at £19. Add more units to build another deal."
         : remainder === 1
           ? "Add 2 more for a £12 pair, or 3 more for a £19 triple."
           : "These 2 make a £12 pair; add 1 more for a £19 triple.";
@@ -1058,7 +1058,7 @@ function createFlavourCards() {
 
     const img = document.createElement("img");
     img.src = "images/hayati-6k/" + flavourImages[flavour];
-    img.alt = flavour + " Hayati 6K pod";
+    img.alt = flavour + " Hayati 6K unit";
     img.loading = "lazy";
 
     const mark = document.createElement("span");
@@ -1087,7 +1087,7 @@ function createFlavourCards() {
     button.type = "button";
     button.className = "add-btn";
     button.textContent = "Add +";
-    button.setAttribute("aria-label", "Add " + flavour + " Hayati 6K pod to basket");
+    button.setAttribute("aria-label", "Add " + flavour + " Hayati 6K unit to basket");
     button.addEventListener("click", () => addToBasket(flavour, button));
 
     bottom.append(price, button);
