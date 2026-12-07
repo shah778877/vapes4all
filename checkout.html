@@ -597,6 +597,7 @@ footer {
       <a href="index.html">Home</a>
       <a href="dojo-units.html">Dojo Units</a>
       <a href="dojo-pods.html">Dojo Pods</a>
+      <a href="hayati-6k.html">Hayati 6K Pods</a>
       <a href="checkout.html" class="basket-link active" aria-current="page">
         Basket / Checkout <span class="basket-number" id="basketCount">0</span>
       </a>
@@ -611,7 +612,7 @@ footer {
   <div class="page-heading">
     <span class="eyebrow">Your selection</span>
     <h1>Your <span>basket</span></h1>
-    <p>Check your flavours and quantities. Dojo deals are applied automatically.</p>
+    <p>Check your flavours and quantities. Dojo and Hayati mix & match deals are applied automatically.</p>
   </div>
 
   <div class="checkout-grid">
@@ -629,6 +630,7 @@ footer {
       <div class="shop-links">
         <a href="dojo-units.html">+ Dojo Units</a>
         <a href="dojo-pods.html">+ Dojo Pods</a>
+        <a href="hayati-6k.html">+ Hayati 6K</a>
       </div>
     </section>
 
@@ -690,10 +692,13 @@ const basketKey = "vapes4all_basket";
 const prices = {
   unit: 699,
   pod: 499,
+  hayati: 699
 };
 
 const unitDealPrice = 1299;
 const podDealPrice = 2000;
+const hayatiPairDealPrice = 1200;
+const hayatiTripleDealPrice = 1900;
 const freeDeliveryThreshold = 2300;
 
 function money(pence) {
@@ -725,12 +730,14 @@ document.getElementById("clearBasket").addEventListener("click", clearBasket);
 function category(name) {
   if (name.startsWith("Dojo Unit — ")) return "unit";
   if (name.startsWith("Dojo Pods — ")) return "pod";
+  if (name.startsWith("Hayati 6K — ")) return "hayati";
   return "other";
 }
 
 function categoryLabel(type) {
   if (type === "unit") return "Dojo Unit";
   if (type === "pod") return "Dojo Pod";
+  if (type === "hayati") return "Hayati 6K Pod";
   return "Product";
 }
 
@@ -746,6 +753,7 @@ function calculateTotals(basket) {
   let original = 0;
   let unitCount = 0;
   let podCount = 0;
+  let hayatiCount = 0;
   let otherTotal = 0;
 
   basket.forEach(item => {
@@ -759,6 +767,8 @@ function calculateTotals(basket) {
       unitCount += qty;
     } else if (type === "pod") {
       podCount += qty;
+    } else if (type === "hayati") {
+      hayatiCount += qty;
     } else {
       otherTotal += qty * price;
     }
@@ -775,14 +785,27 @@ function calculateTotals(basket) {
     podDeals * podDealPrice +
     (podCount % 6) * prices.pod;
 
-  const productsTotal = unitsTotal + podsTotal + otherTotal;
+  // Mix & match: £19 triples first, then £12 pairs, remaining singles at £6.99.
+  const hayatiTriples = Math.floor(hayatiCount / 3);
+  const hayatiRemainder = hayatiCount % 3;
+  const hayatiPairs = Math.floor(hayatiRemainder / 2);
+  const hayatiSingles = hayatiRemainder % 2;
+
+  const hayatiTotal =
+    hayatiTriples * hayatiTripleDealPrice +
+    hayatiPairs * hayatiPairDealPrice +
+    hayatiSingles * prices.hayati;
+
+  const productsTotal = unitsTotal + podsTotal + hayatiTotal + otherTotal;
 
   return {
     original,
     productsTotal,
     savings: original - productsTotal,
     unitDeals,
-    podDeals
+    podDeals,
+    hayatiTriples: hayatiTriples,
+    hayatiPairs: hayatiPairs
   };
 }
 
@@ -906,7 +929,11 @@ function renderBasket() {
     link.href = "dojo-units.html";
     link.textContent = "Shop Dojo Units →";
 
-    empty.append(icon, title, message, link);
+    const hayatiLink = document.createElement("a");
+    hayatiLink.href = "hayati-6k.html";
+    hayatiLink.textContent = "Shop Hayati 6K Pods →";
+
+    empty.append(icon, title, message, link, hayatiLink);
     container.appendChild(empty);
   } else {
     basket.forEach((item, index) => {
@@ -945,6 +972,24 @@ function renderBasket() {
       "✓ " + totals.podDeals +
       (totals.podDeals === 1 ? " Dojo pod deal" : " Dojo pod deals") +
       " at £20.00";
+    details.appendChild(line);
+  }
+
+  if (totals.hayatiTriples > 0) {
+    const line = document.createElement("div");
+    line.textContent =
+      "✓ " + totals.hayatiTriples +
+      (totals.hayatiTriples === 1 ? " Hayati triple deal" : " Hayati triple deals") +
+      " at £19.00";
+    details.appendChild(line);
+  }
+
+  if (totals.hayatiPairs > 0) {
+    const line = document.createElement("div");
+    line.textContent =
+      "✓ " + totals.hayatiPairs +
+      (totals.hayatiPairs === 1 ? " Hayati pair deal" : " Hayati pair deals") +
+      " at £12.00";
     details.appendChild(line);
   }
 
