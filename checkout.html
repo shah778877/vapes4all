@@ -598,6 +598,7 @@ footer {
       <a href="dojo-units.html">Dojo Units</a>
       <a href="dojo-pods.html">Dojo Pods</a>
       <a href="hayati-6k.html">Hayati 6K Pods</a>
+      <a href="ske-6k.html">SKE 6K</a>
       <a href="checkout.html" class="basket-link active" aria-current="page">
         Basket / Checkout <span class="basket-number" id="basketCount">0</span>
       </a>
@@ -612,7 +613,7 @@ footer {
   <div class="page-heading">
     <span class="eyebrow">Your selection</span>
     <h1>Your <span>basket</span></h1>
-    <p>Check your flavours and quantities. Dojo and Hayati mix & match deals are applied automatically.</p>
+    <p>Check your flavours and quantities. Dojo, Hayati and SKE mix & match deals are applied automatically.</p>
   </div>
 
   <div class="checkout-grid">
@@ -631,6 +632,7 @@ footer {
         <a href="dojo-units.html">+ Dojo Units</a>
         <a href="dojo-pods.html">+ Dojo Pods</a>
         <a href="hayati-6k.html">+ Hayati 6K</a>
+        <a href="ske-6k.html">+ SKE 6K</a>
       </div>
     </section>
 
@@ -692,13 +694,15 @@ const basketKey = "vapes4all_basket";
 const prices = {
   unit: 699,
   pod: 499,
-  hayati: 699
+  hayati: 699,
+  ske: 699
 };
 
 const unitDealPrice = 1299;
 const podDealPrice = 2000;
 const hayatiPairDealPrice = 1200;
 const hayatiTripleDealPrice = 1900;
+const skePairDealPrice = 1100;
 const freeDeliveryThreshold = 2300;
 
 function money(pence) {
@@ -731,6 +735,7 @@ function category(name) {
   if (name.startsWith("Dojo Unit — ")) return "unit";
   if (name.startsWith("Dojo Pods — ")) return "pod";
   if (name.startsWith("Hayati 6K — ")) return "hayati";
+  if (name.startsWith("SKE 6K — ")) return "ske";
   return "other";
 }
 
@@ -738,6 +743,7 @@ function categoryLabel(type) {
   if (type === "unit") return "Dojo Unit";
   if (type === "pod") return "Dojo Pod";
   if (type === "hayati") return "Hayati 6K Pod";
+  if (type === "ske") return "SKE 6K Bar";
   return "Product";
 }
 
@@ -754,6 +760,7 @@ function calculateTotals(basket) {
   let unitCount = 0;
   let podCount = 0;
   let hayatiCount = 0;
+  let skeCount = 0;
   let otherTotal = 0;
 
   basket.forEach(item => {
@@ -769,6 +776,8 @@ function calculateTotals(basket) {
       podCount += qty;
     } else if (type === "hayati") {
       hayatiCount += qty;
+    } else if (type === "ske") {
+      skeCount += qty;
     } else {
       otherTotal += qty * price;
     }
@@ -796,7 +805,15 @@ function calculateTotals(basket) {
     hayatiPairs * hayatiPairDealPrice +
     hayatiSingles * prices.hayati;
 
-  const productsTotal = unitsTotal + podsTotal + hayatiTotal + otherTotal;
+  // SKE mix & match: £11 pairs, remaining bars at £6.99.
+  const skePairs = Math.floor(skeCount / 2);
+  const skeSingles = skeCount % 2;
+
+  const skeTotal =
+    skePairs * skePairDealPrice +
+    skeSingles * prices.ske;
+
+  const productsTotal = unitsTotal + podsTotal + hayatiTotal + skeTotal + otherTotal;
 
   return {
     original,
@@ -805,7 +822,8 @@ function calculateTotals(basket) {
     unitDeals,
     podDeals,
     hayatiTriples: hayatiTriples,
-    hayatiPairs: hayatiPairs
+    hayatiPairs: hayatiPairs,
+    skePairs: skePairs
   };
 }
 
@@ -933,7 +951,11 @@ function renderBasket() {
     hayatiLink.href = "hayati-6k.html";
     hayatiLink.textContent = "Shop Hayati 6K Pods →";
 
-    empty.append(icon, title, message, link, hayatiLink);
+    const skeLink = document.createElement("a");
+    skeLink.href = "ske-6k.html";
+    skeLink.textContent = "Shop SKE 6K Bars →";
+
+    empty.append(icon, title, message, link, hayatiLink, skeLink);
     container.appendChild(empty);
   } else {
     basket.forEach((item, index) => {
@@ -990,6 +1012,15 @@ function renderBasket() {
       "✓ " + totals.hayatiPairs +
       (totals.hayatiPairs === 1 ? " Hayati pair deal" : " Hayati pair deals") +
       " at £12.00";
+    details.appendChild(line);
+  }
+
+  if (totals.skePairs > 0) {
+    const line = document.createElement("div");
+    line.textContent =
+      "✓ " + totals.skePairs +
+      (totals.skePairs === 1 ? " SKE pair deal" : " SKE pair deals") +
+      " at £11.00";
     details.appendChild(line);
   }
 
