@@ -599,6 +599,8 @@ footer {
       <a href="dojo-pods.html">Dojo Pods</a>
       <a href="hayati-6k.html">Hayati 6K Pods</a>
       <a href="ske-6k.html">SKE 6K</a>
+      <a href="ultra-pods.html">Ultra Pods</a>
+      <a href="ultra-units.html">Ultra Units</a>
       <a href="checkout.html" class="basket-link active" aria-current="page">
         Basket / Checkout <span class="basket-number" id="basketCount">0</span>
       </a>
@@ -613,7 +615,7 @@ footer {
   <div class="page-heading">
     <span class="eyebrow">Your selection</span>
     <h1>Your <span>basket</span></h1>
-    <p>Check your flavours and quantities. Dojo, Hayati and SKE mix & match deals are applied automatically.</p>
+    <p>Check your flavours and quantities. Dojo, Hayati, SKE and Ultra mix & match deals are applied automatically.</p>
   </div>
 
   <div class="checkout-grid">
@@ -633,6 +635,8 @@ footer {
         <a href="dojo-pods.html">+ Dojo Pods</a>
         <a href="hayati-6k.html">+ Hayati 6K</a>
         <a href="ske-6k.html">+ SKE 6K</a>
+        <a href="ultra-pods.html">+ Ultra Pods</a>
+        <a href="ultra-units.html">+ Ultra Units</a>
       </div>
     </section>
 
@@ -695,7 +699,9 @@ const prices = {
   unit: 699,
   pod: 499,
   hayati: 699,
-  ske: 699
+  ske: 699,
+  ultraPod: 999,
+  ultraUnit: 1399
 };
 
 const unitDealPrice = 1299;
@@ -703,6 +709,9 @@ const podDealPrice = 2000;
 const hayatiPairDealPrice = 1200;
 const hayatiTripleDealPrice = 1900;
 const skePairDealPrice = 1100;
+const ultraPodPairDealPrice = 1800;
+const ultraPodTripleDealPrice = 2500;
+const ultraUnitPairDealPrice = 2300;
 const freeDeliveryThreshold = 2300;
 
 function money(pence) {
@@ -736,6 +745,8 @@ function category(name) {
   if (name.startsWith("Dojo Pods — ")) return "pod";
   if (name.startsWith("Hayati 6K — ")) return "hayati";
   if (name.startsWith("SKE 6K — ")) return "ske";
+  if (name.startsWith("Ultra 25K Pod — ")) return "ultraPod";
+  if (name.startsWith("Ultra 25K Unit — ")) return "ultraUnit";
   return "other";
 }
 
@@ -744,6 +755,8 @@ function categoryLabel(type) {
   if (type === "pod") return "Dojo Pod";
   if (type === "hayati") return "Hayati 6K Pod";
   if (type === "ske") return "SKE 6K Bar";
+  if (type === "ultraPod") return "Ultra 25K Pod";
+  if (type === "ultraUnit") return "Ultra 25K Unit";
   return "Product";
 }
 
@@ -761,6 +774,8 @@ function calculateTotals(basket) {
   let podCount = 0;
   let hayatiCount = 0;
   let skeCount = 0;
+  let ultraPodCount = 0;
+  let ultraUnitCount = 0;
   let otherTotal = 0;
 
   basket.forEach(item => {
@@ -778,6 +793,10 @@ function calculateTotals(basket) {
       hayatiCount += qty;
     } else if (type === "ske") {
       skeCount += qty;
+    } else if (type === "ultraPod") {
+      ultraPodCount += qty;
+    } else if (type === "ultraUnit") {
+      ultraUnitCount += qty;
     } else {
       otherTotal += qty * price;
     }
@@ -813,7 +832,25 @@ function calculateTotals(basket) {
     skePairs * skePairDealPrice +
     skeSingles * prices.ske;
 
-  const productsTotal = unitsTotal + podsTotal + hayatiTotal + skeTotal + otherTotal;
+  // Ultra pods: £25 triples first, then £18 pairs, singles £9.99.
+  const ultraPodTriples = Math.floor(ultraPodCount / 3);
+  const ultraPodRemainder = ultraPodCount % 3;
+  const ultraPodPairs = Math.floor(ultraPodRemainder / 2);
+  const ultraPodSingles = ultraPodRemainder % 2;
+  const ultraPodTotal =
+    ultraPodTriples * ultraPodTripleDealPrice +
+    ultraPodPairs * ultraPodPairDealPrice +
+    ultraPodSingles * prices.ultraPod;
+
+  // Ultra units: £23 pairs, singles £13.99.
+  const ultraUnitPairs = Math.floor(ultraUnitCount / 2);
+  const ultraUnitSingles = ultraUnitCount % 2;
+  const ultraUnitTotal =
+    ultraUnitPairs * ultraUnitPairDealPrice +
+    ultraUnitSingles * prices.ultraUnit;
+
+  const productsTotal = unitsTotal + podsTotal + hayatiTotal + skeTotal +
+    ultraPodTotal + ultraUnitTotal + otherTotal;
 
   return {
     original,
@@ -823,7 +860,10 @@ function calculateTotals(basket) {
     podDeals,
     hayatiTriples: hayatiTriples,
     hayatiPairs: hayatiPairs,
-    skePairs: skePairs
+    skePairs: skePairs,
+    ultraPodTriples: ultraPodTriples,
+    ultraPodPairs: ultraPodPairs,
+    ultraUnitPairs: ultraUnitPairs
   };
 }
 
@@ -955,7 +995,15 @@ function renderBasket() {
     skeLink.href = "ske-6k.html";
     skeLink.textContent = "Shop SKE 6K Bars →";
 
-    empty.append(icon, title, message, link, hayatiLink, skeLink);
+    const ultraPodLink = document.createElement("a");
+    ultraPodLink.href = "ultra-pods.html";
+    ultraPodLink.textContent = "Shop Ultra 25K Pods →";
+
+    const ultraUnitLink = document.createElement("a");
+    ultraUnitLink.href = "ultra-units.html";
+    ultraUnitLink.textContent = "Shop Ultra 25K Units →";
+
+    empty.append(icon, title, message, link, hayatiLink, skeLink, ultraPodLink, ultraUnitLink);
     container.appendChild(empty);
   } else {
     basket.forEach((item, index) => {
@@ -1021,6 +1069,33 @@ function renderBasket() {
       "✓ " + totals.skePairs +
       (totals.skePairs === 1 ? " SKE pair deal" : " SKE pair deals") +
       " at £11.00";
+    details.appendChild(line);
+  }
+
+  if (totals.ultraPodTriples > 0) {
+    const line = document.createElement("div");
+    line.textContent =
+      "✓ " + totals.ultraPodTriples +
+      (totals.ultraPodTriples === 1 ? " Ultra pod triple deal" : " Ultra pod triple deals") +
+      " at £25.00";
+    details.appendChild(line);
+  }
+
+  if (totals.ultraPodPairs > 0) {
+    const line = document.createElement("div");
+    line.textContent =
+      "✓ " + totals.ultraPodPairs +
+      (totals.ultraPodPairs === 1 ? " Ultra pod pair deal" : " Ultra pod pair deals") +
+      " at £18.00";
+    details.appendChild(line);
+  }
+
+  if (totals.ultraUnitPairs > 0) {
+    const line = document.createElement("div");
+    line.textContent =
+      "✓ " + totals.ultraUnitPairs +
+      (totals.ultraUnitPairs === 1 ? " Ultra unit pair deal" : " Ultra unit pair deals") +
+      " at £23.00";
     details.appendChild(line);
   }
 
