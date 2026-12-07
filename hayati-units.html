@@ -718,17 +718,17 @@ footer {
       <span class="eyebrow">Choose your flavours</span>
       <h1 id="pageTitle">Hayati Pro Max <span>6K Units</span></h1>
       <p class="hero-description">
-        Choose from all 88 flavours. Mix and match any flavours: any 2 units for £12 or any 3 units for £19.
+        Choose from all 88 flavours. Mix and match any flavours: any 2 units for £18 or any 3 units for £25.
       </p>
 
       <div class="hero-prices">
         <div class="price-panel">
           <small>Single unit</small>
-          <strong>£6.99</strong>
+          <strong>£9.99</strong>
         </div>
         <div class="price-panel deal">
-          <small>Any 2 for £12 · Any 3 for £19</small>
-          <strong>£12 / £19</strong>
+          <small>Any 2 for £18 · Any 3 for £25</small>
+          <strong>£18 / £25</strong>
         </div>
       </div>
 
@@ -738,7 +738,7 @@ footer {
 
   <section class="offer-strip" aria-label="Mix and match offer progress">
     <div>
-      <strong id="dealHeading">Any 2 for £12 · Any 3 for £19</strong>
+      <strong id="dealHeading">Any 2 for £18 · Any 3 for £25</strong>
       <p id="dealMessage">Your flavours can be mixed and matched.</p>
       <div class="progress-dots" id="progressDots" aria-hidden="true"></div>
     </div>
@@ -984,7 +984,7 @@ function updateBasketDisplay() {
   const message = document.getElementById("dealMessage");
 
   if (count === 0) {
-    heading.textContent = "Any 2 for £12 · Any 3 for £19";
+    heading.textContent = "Any 2 for £18 · Any 3 for £25";
     message.textContent = "Your flavours can be mixed and matched.";
   } else {
     const triples = Math.floor(count / 3);
@@ -992,14 +992,14 @@ function updateBasketDisplay() {
     heading.textContent =
       count + (count === 1 ? " unit" : " units") +
       (triples > 0
-        ? " — " + triples + " triple deal" + (triples === 1 ? "" : "s") + " at £19"
+        ? " — " + triples + " triple deal" + (triples === 1 ? "" : "s") + " at £25"
         : "");
     message.textContent =
       remainder === 0
-        ? "Group of 3 priced at £19. Add more units to build another deal."
+        ? "Group of 3 priced at £25. Add more units to build another deal."
         : remainder === 1
-          ? "Add 2 more for a £12 pair, or 3 more for a £19 triple."
-          : "These 2 make a £12 pair; add 1 more for a £19 triple.";
+          ? "Add 2 more for an £18 pair, or 3 more for a £25 triple."
+          : "These 2 make an £18 pair; add 1 more for a £25 triple.";
   }
 }
 
@@ -1022,7 +1022,7 @@ function addToBasket(flavour, button) {
   if (existing) {
     existing.qty = (Number(existing.qty) || 0) + 1;
   } else {
-    basket.push({ name: name, price: 6.99, qty: 1 });
+    basket.push({ name: name, price: 9.99, qty: 1 });
   }
 
   localStorage.setItem(basketKey, JSON.stringify(basket));
@@ -1083,7 +1083,7 @@ function createFlavourCards() {
 
     const price = document.createElement("span");
     price.className = "card-price";
-    price.textContent = "£6.99";
+    price.textContent = "£9.99";
 
     const button = document.createElement("button");
     button.type = "button";

@@ -701,7 +701,7 @@ const prices = {
   unit: 699,
   pod: 499,
   hayati: 699,
-  hayatiUnit: 699,
+  hayatiUnit: 999,
   ske: 699,
   ultraPod: 999,
   ultraUnit: 1399
@@ -711,6 +711,8 @@ const unitDealPrice = 1299;
 const podDealPrice = 2000;
 const hayatiPairDealPrice = 1200;
 const hayatiTripleDealPrice = 1900;
+const hayatiUnitPairDealPrice = 1800;
+const hayatiUnitTripleDealPrice = 2500;
 const skePairDealPrice = 1100;
 const ultraPodPairDealPrice = 1800;
 const ultraPodTripleDealPrice = 2500;
@@ -833,14 +835,14 @@ function calculateTotals(basket) {
     hayatiPairs * hayatiPairDealPrice +
     hayatiSingles * prices.hayati;
 
-  // Hayati 6K Units (kits): £19 triples first, £12 pairs, singles £6.99.
+  // Hayati 6K Units (kits): £25 triples first, £18 pairs, singles £9.99.
   const hayatiUnitTriples = Math.floor(hayatiUnitCount / 3);
   const hayatiUnitRemainder = hayatiUnitCount % 3;
   const hayatiUnitPairs = Math.floor(hayatiUnitRemainder / 2);
   const hayatiUnitSingles = hayatiUnitRemainder % 2;
   const hayatiUnitTotal =
-    hayatiUnitTriples * hayatiTripleDealPrice +
-    hayatiUnitPairs * hayatiPairDealPrice +
+    hayatiUnitTriples * hayatiUnitTripleDealPrice +
+    hayatiUnitPairs * hayatiUnitPairDealPrice +
     hayatiUnitSingles * prices.hayatiUnit;
 
   // SKE mix & match: £11 pairs, remaining bars at £6.99.
@@ -1093,7 +1095,7 @@ function renderBasket() {
     line.textContent =
       "✓ " + totals.hayatiUnitTriples +
       (totals.hayatiUnitTriples === 1 ? " Hayati unit triple deal" : " Hayati unit triple deals") +
-      " at £19.00";
+      " at £25.00";
     details.appendChild(line);
   }
 
@@ -1102,7 +1104,7 @@ function renderBasket() {
     line.textContent =
       "✓ " + totals.hayatiUnitPairs +
       (totals.hayatiUnitPairs === 1 ? " Hayati unit pair deal" : " Hayati unit pair deals") +
-      " at £12.00";
+      " at £18.00";
     details.appendChild(line);
   }
 
