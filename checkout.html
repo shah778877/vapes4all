@@ -597,7 +597,6 @@ footer {
       <a href="index.html">Home</a>
       <a href="dojo-units.html">Dojo Units</a>
       <a href="dojo-pods.html">Dojo Pods</a>
-      <a href="ivg.html">IVG</a>
       <a href="checkout.html" class="basket-link active" aria-current="page">
         Basket / Checkout <span class="basket-number" id="basketCount">0</span>
       </a>
@@ -630,7 +629,6 @@ footer {
       <div class="shop-links">
         <a href="dojo-units.html">+ Dojo Units</a>
         <a href="dojo-pods.html">+ Dojo Pods</a>
-        <a href="ivg.html">+ IVG</a>
       </div>
     </section>
 
@@ -692,7 +690,6 @@ const basketKey = "vapes4all_basket";
 const prices = {
   unit: 699,
   pod: 499,
-  ivg: 499
 };
 
 const unitDealPrice = 1299;
@@ -728,14 +725,12 @@ document.getElementById("clearBasket").addEventListener("click", clearBasket);
 function category(name) {
   if (name.startsWith("Dojo Unit — ")) return "unit";
   if (name.startsWith("Dojo Pods — ")) return "pod";
-  if (name.startsWith("IVG 10K - ")) return "ivg";
   return "other";
 }
 
 function categoryLabel(type) {
   if (type === "unit") return "Dojo Unit";
   if (type === "pod") return "Dojo Pod";
-  if (type === "ivg") return "IVG";
   return "Product";
 }
 
