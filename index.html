@@ -428,10 +428,19 @@ main {
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 22px;
   max-width: 1200px;
   margin: auto;
+}
+
+.product-grid > .product-card {
+  grid-column: span 2;
+}
+
+/* Centre the final three cards beneath the first four */
+.product-grid > .product-card:nth-child(5) {
+  grid-column-start: 2;
 }
 
 .product-card {
@@ -598,7 +607,7 @@ footer {
   }
 
   .product-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 20px;
   }
 
@@ -617,7 +626,7 @@ footer {
   }
 
   .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .product-card:last-child {
