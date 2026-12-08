@@ -811,13 +811,9 @@ input::placeholder, textarea::placeholder { color: #b9aabd !important; }
 }
 
 
-/* Give all four lower-row homepage product images more even breathing room */
-@media (min-width: 471px) {
-  .product-grid > .product-card:nth-child(n+5) .product-img { transform: scale(.80); }
-}
-@media (max-width: 470px) {
-  .product-grid > .product-card:nth-child(n+5) .product-img { transform: scale(.84); }
-}
+/* Match the lower-row product images to the same scale as the first four cards.
+   The previous scale reduction made the Hayati Pro Max 6K unit look too small. */
+.product-grid > .product-card .product-img { transform: none; }
 </style>
 </head>
 
