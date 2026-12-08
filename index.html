@@ -703,6 +703,86 @@ footer {
     height: 240px;
   }
 }
+
+/* VAPES4ALL DARK / PURPLE DRAFT THEME */
+:root {
+  --orange: #a855f7;
+  --ink: #f5f1ff;
+  --muted: #b7accb;
+  --line: #39294e;
+}
+html { background: #09070e; }
+body {
+  background: radial-gradient(ellipse at 50% -15%, #2b1242 0%, #100b19 42%, #08070c 78%);
+  color: #f5f1ff;
+}
+header {
+  background: rgba(12, 9, 18, .96);
+  border-bottom: 1px solid #39294e;
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+.site-title { color: #fff; }
+.site-title span, .hero h1 span, .clearance-label,
+.clearance-price, .clearance-foot a { color: #c084fc; }
+.nav-links a { color: #e6d9f7; }
+.nav-links a:hover, .nav-links a.active {
+  background: #28153a; color: #e9c9ff;
+}
+.nav-links .basket-link { background: #8b35cf; color: #fff; }
+.nav-links .basket-link:hover { background: #a855f7; }
+main { color: #f5f1ff; }
+.hero-badge { background: #28153a; color: #e9c9ff; border: 1px solid #63338a; }
+.sub-heading { color: #c4b8d4; }
+.clearance {
+  background: linear-gradient(145deg, #1b1226, #100c17);
+  border: 1px solid #593477;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+}
+.clearance-heading h2, .collection-title { color: #fff; }
+.clearance-heading p, .clearance-description, .clearance-foot span { color: #b7accb; }
+.clearance-card {
+  background: #100c17; border-color: #39294e;
+}
+.clearance-picture { background: #0b0810; }
+.clearance-type { color: #c4b8d4; }
+.clearance-card h3 { color: #fff; }
+.clearance-card select {
+  background: #0b0810; color: #fff; border-color: #53356e;
+}
+.clearance-card select option { background: #100c17; color: #fff; }
+.clearance-add { background: #8b35cf; color: #fff; }
+.clearance-add:hover { background: #a855f7; }
+.product-card {
+  background: linear-gradient(160deg, #1a1223, #100c17);
+  border-color: #39294e;
+  box-shadow: 0 12px 32px rgba(0,0,0,.3);
+}
+.product-card::before { background: linear-gradient(90deg,#8b35cf,#c084fc); }
+.product-image-wrap { background: #0b0810; }
+.product-name { color: #fff; }
+.product-desc { color: #b7accb; }
+.product-price { color: #d8b4fe; }
+.view-btn { background: #7130a6; }
+.product-card:hover .view-btn { background: #a855f7; }
+.features .feature {
+  background: linear-gradient(145deg,#21132e,#120d1a);
+  border: 1px solid #39294e;
+}
+.features .feature span { color: #c4b8d4; }
+footer { border-color: #39294e; color: #9f91b2; }
+.toast { background: #7130a6; }
+.age-box {
+  background: #160f20; border: 1px solid #593477; border-top: 5px solid #a855f7;
+}
+.age-box h2 { color: #d8b4fe; }
+.age-box p { color: #c4b8d4; }
+.age-yes { background: #8b35cf; }
+.age-no { background: #30243c; color: #eee; }
+.product-deal { display: none; }
+@media (max-width: 720px) {
+  .nav-links a { color: #e6d9f7; }
+}
+
 </style>
 </head>
 
@@ -737,6 +817,7 @@ footer {
         Basket / Checkout <span class="basket-number" id="basketCount">0</span>
       </a>
       <a href="contact.html">Contact</a>
+      <a href="account.html">My Account</a>
     </nav>
   </div>
 </header>
@@ -744,9 +825,9 @@ footer {
 <main>
   <section class="hero">
     <span class="hero-badge">18+ VAPE STORE</span>
-    <h1>Premium Vapes.<br><span>Great Prices.</span></h1>
+    <h1>Vapes4All<br><span>Product Catalogue</span></h1>
     <p class="sub-heading">
-      Shop Dojo, Hayati and Smarter Mini, with tracked delivery and offers across selected products.
+      Browse our product catalogue and the Smarter Mini clearance section.
     </p>
   </section>
 
@@ -754,10 +835,10 @@ footer {
   <section class="clearance" aria-labelledby="clearanceTitle">
     <div class="clearance-heading">
       <div>
-        <span class="clearance-label">Smarter Mini • Crazy clearance</span>
-        <h2 id="clearanceTitle">A little price. A big deal.</h2>
+        <span class="clearance-label">Smarter Mini</span>
+        <h2 id="clearanceTitle">Clearance Corner</h2>
       </div>
-      <p>Choose your flavour below. Clearance prices apply while stock lasts.</p>
+      <p>Smarter Mini clearance products and available flavours.</p>
     </div>
 
     <div class="clearance-grid">
@@ -930,8 +1011,8 @@ footer {
     </div>
 
     <div class="feature">
-      <strong>💷 Great Deals</strong>
-      <span>Offers across selected products</span>
+      <strong>Product Information</strong>
+      <span>Browse product details and flavours</span>
     </div>
 
     <div class="feature">
