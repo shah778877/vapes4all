@@ -740,6 +740,29 @@ footer { border-color: #392346 !important; color: #a995b2 !important; }
 .age-leave { background: #302538 !important; color: #fff !important; }
 .toast { background: #24132d !important; border: 1px solid #8e19b6 !important; color: #fff !important; }
 
+
+/* REMOVE THE REMAINING LIGHT PANELS — KEEP THE WHOLE PAGE DARK */
+html, body { background-color: #09070d !important; }
+main, main section, .hero, .hero-copy, .hero-image, .section-head,
+.price-panel, .price-panel.deal, .offer-strip, .flavour-total,
+.flavour-card, .flavour-mark, .age-box, .age-leave {
+  background-color: #130d19 !important;
+  border-color: #493354 !important;
+  color: #f5effa !important;
+}
+body {
+  background: radial-gradient(ellipse at 50% 0%, #21132b 0%, #100c15 48%, #09070d 100%) !important;
+}
+.hero, .offer-strip, .flavour-card, .price-panel, .section-head {
+  background: linear-gradient(155deg, #1b1221 0%, #100b15 100%) !important;
+  box-shadow: 0 12px 34px rgba(0,0,0,.32) !important;
+}
+.hero-image {
+  background: radial-gradient(circle, #302039 0%, #17101e 78%) !important;
+}
+.flavour-card:hover { background: #21132b !important; }
+.age-box { background: #17101e !important; }
+.age-leave { background: #302538 !important; }
 </style>
 </head>
 
