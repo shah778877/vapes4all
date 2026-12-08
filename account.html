@@ -52,6 +52,28 @@ main{max-width:1040px;margin:45px auto;padding:0 20px 55px}.intro{text-align:cen
 </div>
 <p class="footer">Vapes4All © 2026 · Customer accounts</p>
 </main>
+<script>
+/* Immediate feedback even if the Firebase module fails to load. */
+document.getElementById("forgotPassword").addEventListener("click", function () {
+  const status = document.getElementById("status");
+  const email = document.getElementById("email").value.trim();
+  if (!email) {
+    status.textContent = "Enter your account email address above first, then tap Forgot password again.";
+    status.className = "message error";
+    document.getElementById("email").focus();
+  } else {
+    status.textContent = "Connecting to the password reset service…";
+    status.className = "message";
+  }
+});
+window.addEventListener("error", function (event) {
+  if (event && event.message) {
+    const status = document.getElementById("status");
+    status.textContent = "The account service did not load correctly. Please refresh the page. If it still happens, contact us so we can fix it.";
+    status.className = "message error";
+  }
+});
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, signOut, updateProfile, reload } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
