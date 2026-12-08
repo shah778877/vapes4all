@@ -794,7 +794,8 @@ const prices = {
   hayatiUnit: 999,
   ske: 699,
   ultraPod: 999,
-  ultraUnit: 1399
+  ultraUnit: 1399,
+  rubikKit: 899
 };
 
 const unitDealPrice = 1299;
@@ -807,6 +808,8 @@ const skePairDealPrice = 1100;
 const ultraPodPairDealPrice = 1800;
 const ultraPodTripleDealPrice = 2500;
 const ultraUnitPairDealPrice = 2300;
+const rubikKitPairDealPrice = 1500;
+const rubikKitTripleDealPrice = 2500;
 const freeDeliveryThreshold = 2300;
 
 function money(pence) {
@@ -844,6 +847,7 @@ function category(name) {
   if (name.startsWith("SKE 6K — ")) return "ske";
   if (name.startsWith("Ultra 25K Pod — ")) return "ultraPod";
   if (name.startsWith("Ultra 25K Unit — ")) return "ultraUnit";
+  if (name.startsWith("Hayati Rubik 7K Kit — ")) return "rubikKit";
   return "other";
 }
 
@@ -855,6 +859,7 @@ function categoryLabel(type) {
   if (type === "ske") return "SKE 6K Bar";
   if (type === "ultraPod") return "Ultra 25K Pod";
   if (type === "ultraUnit") return "Ultra 25K Unit";
+  if (type === "rubikKit") return "Hayati Rubik 7K Full Kit";
   return "Product";
 }
 
@@ -875,6 +880,7 @@ function calculateTotals(basket) {
   let skeCount = 0;
   let ultraPodCount = 0;
   let ultraUnitCount = 0;
+  let rubikKitCount = 0;
   let otherTotal = 0;
 
   basket.forEach(item => {
@@ -898,6 +904,8 @@ function calculateTotals(basket) {
       ultraPodCount += qty;
     } else if (type === "ultraUnit") {
       ultraUnitCount += qty;
+    } else if (type === "rubikKit") {
+      rubikKitCount += qty;
     } else {
       otherTotal += qty * price;
     }
@@ -960,8 +968,15 @@ function calculateTotals(basket) {
     ultraUnitPairs * ultraUnitPairDealPrice +
     ultraUnitSingles * prices.ultraUnit;
 
+  const rubikKitTriples = Math.floor(rubikKitCount / 3);
+  const rubikKitRemainder = rubikKitCount % 3;
+  const rubikKitPairs = Math.floor(rubikKitRemainder / 2);
+  const rubikKitSingles = rubikKitRemainder % 2;
+  const rubikKitTotal = rubikKitTriples * rubikKitTripleDealPrice +
+    rubikKitPairs * rubikKitPairDealPrice + rubikKitSingles * prices.rubikKit;
+
   const productsTotal = unitsTotal + podsTotal + hayatiTotal + hayatiUnitTotal + skeTotal +
-    ultraPodTotal + ultraUnitTotal + otherTotal;
+    ultraPodTotal + ultraUnitTotal + rubikKitTotal + otherTotal;
 
   return {
     original,
@@ -976,7 +991,9 @@ function calculateTotals(basket) {
     skePairs: skePairs,
     ultraPodTriples: ultraPodTriples,
     ultraPodPairs: ultraPodPairs,
-    ultraUnitPairs: ultraUnitPairs
+    ultraUnitPairs: ultraUnitPairs,
+    rubikKitTriples: rubikKitTriples,
+    rubikKitPairs: rubikKitPairs
   };
 }
 
@@ -1222,6 +1239,18 @@ function renderBasket() {
       "✓ " + totals.ultraPodPairs +
       (totals.ultraPodPairs === 1 ? " Ultra pod pair deal" : " Ultra pod pair deals") +
       " at £18.00";
+    details.appendChild(line);
+  }
+
+  if (totals.rubikKitTriples > 0) {
+    const line = document.createElement("div");
+    line.textContent = "✓ " + totals.rubikKitTriples + " Hayati Rubik 7K triple deal" + (totals.rubikKitTriples === 1 ? "" : "s") + " at £25.00";
+    details.appendChild(line);
+  }
+
+  if (totals.rubikKitPairs > 0) {
+    const line = document.createElement("div");
+    line.textContent = "✓ " + totals.rubikKitPairs + " Hayati Rubik 7K pair deal" + (totals.rubikKitPairs === 1 ? "" : "s") + " at £15.00";
     details.appendChild(line);
   }
 
