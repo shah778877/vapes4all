@@ -703,6 +703,51 @@ footer {
     height: 240px;
   }
 }
+
+:root{--orange:#d000ff;--ink:#f7f4fb;--muted:#b9b0c4;--line:#393044}
+body{background:#08060b;color:#f7f4fb}
+header{background:rgba(8,6,11,.97);box-shadow:0 5px 28px rgba(180,0,255,.14);border-bottom:1px solid #35213f}
+.top-nav{max-width:1440px;padding:18px 28px;gap:22px}
+.site-title{color:#fff;font-size:32px;text-shadow:0 0 22px rgba(208,0,255,.25)}
+.site-title span{color:#df35ff}
+.nav-links{gap:5px}
+.nav-links a{color:#eee5f5;border-radius:9px}
+.nav-links a:hover,.nav-links a.active{background:linear-gradient(90deg,#7900b5,#d000ff);color:#fff;box-shadow:0 0 20px rgba(208,0,255,.28)}
+.nav-links .basket-link{background:#201329;border:1px solid #8e19b6;color:#fff}
+.basket-number{background:#d000ff}
+main{max-width:1440px;padding:42px 28px 36px}
+.hero{position:relative;overflow:hidden;margin:0 auto 36px;padding:64px 34px;border:1px solid #6f168a;border-radius:22px;background:radial-gradient(ellipse at 78% 45%,rgba(142,0,205,.42),transparent 38%),linear-gradient(110deg,#08060b 0%,#170b22 55%,#08060b 100%);box-shadow:inset 0 0 45px rgba(177,0,255,.12),0 16px 45px rgba(0,0,0,.35)}
+.hero:after{content:"";position:absolute;right:-70px;top:-130px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(224,53,255,.28);box-shadow:0 0 0 28px rgba(224,53,255,.035),0 0 0 65px rgba(224,53,255,.025),0 0 100px rgba(194,0,255,.2);pointer-events:none}
+.hero-badge{background:#281033;color:#ef9cff;border:1px solid #a62bc7}
+.hero h1{text-align:left;font-size:clamp(42px,6vw,76px);color:#fff;max-width:700px}
+.hero h1 span{color:#d91cff;text-shadow:0 0 28px rgba(217,28,255,.4)}
+.sub-heading{margin:0;max-width:650px;color:#c8bfd0;text-align:left;font-size:17px}
+.clearance{border:1px solid #42214e;border-radius:20px;background:linear-gradient(145deg,#17101d,#0e0b12);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.clearance-label{color:#e35aff}
+.clearance-heading p,.clearance-foot span,.clearance-description{color:#bcb2c5}
+.clearance-card{background:#100c15;border-color:#3d2947;color:#fff}
+.clearance-picture{background:#1a1320}
+.clearance-card select{background:#0b0810;color:#fff;border-color:#51405b}
+.clearance-add,.view-btn{background:linear-gradient(90deg,#8b00c9,#d000ff);color:#fff}
+.clearance-add:hover,.product-card:hover .view-btn{background:#f044ff}
+.collection-title{color:#fff;font-size:32px}
+.product-card{background:linear-gradient(160deg,#1a1220,#0d0a11);border:1px solid #4d2b5b;color:#fff;box-shadow:0 10px 32px rgba(0,0,0,.38)}
+.product-card:before{background:linear-gradient(90deg,#8b00c9,#ed42ff)}
+.product-card:hover{box-shadow:0 18px 42px rgba(176,0,255,.18)}
+.product-image-wrap{background:radial-gradient(ellipse,#35203e,#120d17)}
+.product-desc{color:#bcb2c5}
+.product-price{color:#ed62ff}
+.product-deal{color:#e7a5ff}
+.feature{background:linear-gradient(145deg,#21122a,#100b15);border:1px solid #472553}
+.feature span{color:#c8bdd0}
+footer{border-color:#302238;color:#9f93a8}
+.age-box{background:#130d18;border:1px solid #6f168a;color:#fff}
+.age-box p{color:#c8bdd0}
+.age-box h2{color:#e044ff}
+.age-yes{background:linear-gradient(90deg,#8b00c9,#d000ff)}
+.age-no{background:#29212f;color:#fff}
+@media(max-width:720px){.hero{padding:44px 22px}.hero h1{text-align:center}.sub-heading{text-align:center}.hero:after{opacity:.35}}
+
 </style>
 </head>
 
@@ -721,9 +766,13 @@ footer {
 </div>
 
 <header>
+  <div style="background:#100b15;border-bottom:1px solid #35213f;color:#eee5f5;font-size:13px">
+    <div style="max-width:1440px;margin:auto;padding:9px 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <span>✦ Fast UK Delivery</span><span>✦ Genuine Products</span><span>18+ Age Restricted</span><span>✦ Secure Checkout</span><span>✦ UK Support</span>
+    </div>
+  </div>
   <div class="top-nav">
-    <a class="site-title" href="index.html">VAPES<span>4ALL</span></a>
-
+    <a class="site-title" href="index.html">Vapes<span>4All</span></a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="dojo-units.html">Dojo Units</a>
@@ -733,10 +782,8 @@ footer {
       <a href="hayati-units.html">Hayati 6K Units</a>
       <a href="hayati-6k.html">Hayati 6K Pods</a>
       <a href="ske-6k.html">SKE 6K</a>
-      <a href="checkout.html" class="basket-link">
-        Basket / Checkout <span class="basket-number" id="basketCount">0</span>
-      </a>
       <a href="contact.html">Contact</a>
+      <a href="checkout.html" class="basket-link">Basket / Checkout <span class="basket-number" id="basketCount">0</span></a>
     </nav>
   </div>
 </header>
