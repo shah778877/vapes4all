@@ -61,12 +61,16 @@ main{max-width:1040px;margin:45px auto;padding:0 20px 55px}.intro{text-align:cen
     event.preventDefault();
     if (busy) return;
     const status = document.getElementById("status");
-    const email = document.getElementById("email").value.trim();
+    const emailField = document.getElementById("email");
+    const signedInText = document.getElementById("signedInAs")?.textContent || "";
+    const signedInEmail = (signedInText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i) || [])[0] || "";
+    const email = (emailField?.value || "").trim() || signedInEmail;
     status.className = "message";
+    status.classList.remove("hidden");
     if (!email) {
-      status.textContent = "Please enter your account email address first.";
+      status.textContent = "Enter your account email address above, then press Forgot password again.";
       status.className = "message error";
-      document.getElementById("email").focus();
+      emailField?.focus();
       return;
     }
     const button = event.currentTarget;
