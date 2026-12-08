@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Account | Vapes4All</title>
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#15141c;--panel2:#201c2b;--line:#302a3c;--text:#f7f4fb;--muted:#aaa2b7;--purple:#a66bff;--purple2:#7c3fd1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#211631 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif}
+a{color:var(--purple);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--line);background:#0c0b11eF}.nav{max-width:1120px;margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px;color:white}.logo span{color:var(--purple)}.back{color:#ddd5e9;font-weight:700}
+main{width:min(100% - 32px,470px);margin:68px auto 50px}.card{padding:34px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#191722,#111016);box-shadow:0 25px 80px #0008}
+.eyebrow{color:var(--purple);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1{font-size:32px;line-height:1.1;margin:9px 0 8px;letter-spacing:-1px}.intro{margin:0 0 27px;color:var(--muted)}
+label{display:block;margin:16px 0 7px;font-size:13px;font-weight:700;color:#e9e2f2}input{width:100%;padding:14px 15px;border:1px solid #3a3446;border-radius:10px;background:#0d0c12;color:white;font:inherit;outline:none}input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a66bff24}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:13px 0 20px;color:var(--muted);font-size:13px}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:linear-gradient(100deg,var(--purple2),var(--purple));color:white;font-size:15px;font-weight:800;cursor:pointer}
+.note{margin:19px 0 0;padding:13px 14px;border:1px solid #3c3150;border-radius:10px;background:#1d1728;color:#cfc2e2;font-size:12px}
+.create{text-align:center;margin:22px 0 0;color:var(--muted)}footer{text-align:center;color:#777080;font-size:12px;padding:0 20px 30px}
+@media(max-width:520px){main{margin:36px auto}.card{padding:25px 21px}.nav{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="logo" href="index.html">VAPES<span>4ALL</span></a><a class="back" href="index.html">← Back to website</a></div></header>
+<main><section class="card">
+<div class="eyebrow">Customer account</div><h1>Welcome back</h1><p class="intro">Sign in with the email address linked to your account.</p>
+<form id="loginForm">
+<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+<div class="row"><a href="#" aria-label="Password reset will be available when account services are connected">Forgot password?</a><span>Email login</span></div>
+<button type="submit">Sign in</button>
+</form>
+<div class="note">Account sign-in is being prepared. Secure authentication, email verification and password recovery must be connected before this page can accept real customer accounts.</div>
+<p class="create">New to Vapes4All? <a href="register.html"><strong>Create an account</strong></a></p>
+</section></main>
+<footer>Vapes4All · Customer account</footer>
+<script>document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();alert('Customer sign-in is not connected yet. This is a preview page.');});</script>
+</body></html>
