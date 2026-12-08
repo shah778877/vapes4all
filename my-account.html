@@ -54,19 +54,57 @@ main{max-width:1040px;margin:45px auto;padding:0 20px 55px}.intro{text-align:cen
 <p class="footer">Vapes4All © 2026 · Customer accounts</p>
 </main>
 <script>
-/* Immediate feedback even if the Firebase module fails to load. */
-document.getElementById("forgotPassword").addEventListener("click", function () {
-  const status = document.getElementById("status");
-  const email = document.getElementById("email").value.trim();
-  if (!email) {
-    status.textContent = "Enter your account email address above first, then tap Forgot password again.";
-    status.className = "message error";
-    document.getElementById("email").focus();
-  } else {
-    status.textContent = "Connecting to the password reset service…";
+/* Standalone reset handler: loads Firebase only when the customer taps. */
+(function () {
+  let busy = false;
+  async function sendReset(event) {
+    event.preventDefault();
+    if (busy) return;
+    const status = document.getElementById("status");
+    const email = document.getElementById("email").value.trim();
     status.className = "message";
+    if (!email) {
+      status.textContent = "Please enter your account email address first.";
+      status.className = "message error";
+      document.getElementById("email").focus();
+      return;
+    }
+    const button = event.currentTarget;
+    busy = true;
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = "Sending reset email…";
+    status.textContent = "Connecting securely to send your reset email…";
+    status.classList.remove("hidden");
+    try {
+      const [{initializeApp,getApps},{getAuth,sendPasswordResetEmail},{firebaseConfig}] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"),
+        import("./firebase-config.js")
+      ]);
+      const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+      await sendPasswordResetEmail(getAuth(app), email);
+      status.textContent = "If an account exists for " + email + ", a password reset email has been requested. Check your inbox and spam/junk folder.";
+      status.className = "message good";
+    } catch (error) {
+      const messages = {
+        "auth/invalid-email":"That email address is not valid. Please check it.",
+        "auth/too-many-requests":"Too many attempts. Please wait before trying again.",
+        "auth/network-request-failed":"The connection failed. Check your internet connection and try again.",
+        "auth/unauthorized-continue-uri":"Firebase needs its authorised website domains checked before password resets can be sent."
+      };
+      status.textContent = messages[error.code] || ("Password reset failed (" + (error.code || "connection error") + "). " + (error.message || "Please try again."));
+      status.className = "message error";
+    } finally {
+      busy = false;
+      button.disabled = false;
+      button.textContent = label;
+    }
   }
-});
+  document.getElementById("forgotPassword").addEventListener("click", sendReset);
+  const signedIn = document.getElementById("forgotPasswordSignedIn");
+  if (signedIn) signedIn.addEventListener("click", sendReset);
+})();
 window.addEventListener("error", function (event) {
   if (event && event.message) {
     const status = document.getElementById("status");
@@ -98,28 +136,7 @@ function friendlyError(error){
 function setMode(next){mode=next;document.getElementById("loginTab").classList.toggle("active",mode==="login");document.getElementById("registerTab").classList.toggle("active",mode==="register");document.getElementById("nameField").classList.toggle("hidden",mode!=="register");document.getElementById("submitAuth").textContent=mode==="login"?"Sign in":"Create account";document.getElementById("password").autocomplete=mode==="login"?"current-password":"new-password";clearMessage();}
 document.getElementById("loginTab").addEventListener("click",()=>setMode("login"));
 document.getElementById("registerTab").addEventListener("click",()=>setMode("register"));
-async function requestPasswordReset(event){
- event.preventDefault();
- clearMessage();
- if(!auth){message("The account service has not connected. Please refresh this page. If it continues, contact us so we can fix the connection.","error");return;}
- const email=(currentUser&&currentUser.email)||document.getElementById("email").value.trim();
- if(!email){message("Enter the email address for your account first, then tap Forgot password again.","error");document.getElementById("email").focus();return;}
- const buttons=[document.getElementById("forgotPassword"),document.getElementById("forgotPasswordSignedIn")].filter(Boolean);
- buttons.forEach(button=>{button.disabled=true;button.textContent="Sending reset email…";});
- message("Requesting your password reset email…");
- try{
-  await sendPasswordResetEmail(auth,email);
-  message("If an account exists for "+email+", Firebase has requested a password reset email. Check your inbox and spam/junk folder.","good");
- }catch(e){
-  const details={"auth/invalid-email":"That email address doesn't look valid. Please check it.","auth/missing-email":"Enter your email address first.","auth/too-many-requests":"Too many reset attempts. Please wait a while before trying again.","auth/network-request-failed":"The connection failed. Check your internet connection and try again.","auth/unauthorized-continue-uri":"Firebase needs its authorised website domains checked before password resets can be sent."};
-  message(details[e.code]||("Password reset failed ("+(e.code||"unknown error")+"). "+(e.message||"Please try again.")),"error");
- }finally{
-  const labels=[["forgotPassword","Forgot password?"],["forgotPasswordSignedIn","Email me a password reset link"]];
-  labels.forEach(([id,label])=>{const button=document.getElementById(id);if(button){button.disabled=false;button.textContent=label;}});
- }
-}
-document.getElementById("forgotPassword").addEventListener("click",requestPasswordReset);
-document.getElementById("forgotPasswordSignedIn").addEventListener("click",requestPasswordReset);
+
 authForm.addEventListener("submit",async e=>{e.preventDefault();if(!auth)return;clearMessage();const email=document.getElementById("email").value.trim();const password=document.getElementById("password").value;const button=document.getElementById("submitAuth");button.disabled=true;try{if(mode==="register"){const name=document.getElementById("fullName").value.trim();if(!name)throw {code:"auth/invalid-name"};const credential=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(credential.user,{displayName:name});await sendEmailVerification(credential.user);document.getElementById("password").value="";document.getElementById("fullName").value="";document.getElementById("email").value="";message("Account created successfully. A verification email has been sent to "+email+". Check your inbox and spam folder. Your password has been cleared from this form.","good");}else{await signInWithEmailAndPassword(auth,email,password);document.getElementById("password").value="";message("You're signed in.","good");}}catch(err){message(err.code==="auth/invalid-name"?"Please enter your full name.":friendlyError(err),"error");}finally{button.disabled=false;}});
 async function loadProfile(user){const ref=doc(db,"customers",user.uid);const snap=await getDoc(ref);if(snap.exists()){const d=snap.data();for(const [id,key] of [["firstName","firstName"],["lastName","lastName"],["phone","phone"],["address1","address1"],["address2","address2"],["town","town"],["postcode","postcode"]])document.getElementById(id).value=d[key]||"";}else if(user.displayName){const parts=user.displayName.trim().split(/\s+/);document.getElementById("firstName").value=parts.shift()||"";document.getElementById("lastName").value=parts.join(" ");}}
 document.getElementById("resendVerify").addEventListener("click",async()=>{try{await sendEmailVerification(currentUser);message("Verification email sent again.","good");}catch(e){message(friendlyError(e),"error");}});
