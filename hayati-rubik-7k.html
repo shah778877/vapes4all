@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayati Rubik 7K Kit | Vapes4All</title>
+
+<style>
+:root {
+  --orange: #ff4d00;
+  --orange-dark: #df4300;
+  --ink: #191919;
+  --muted: #656b73;
+  --line: #e8eaf0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f7f8fb 0%, #fff 75%);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* AGE SCREEN */
+.age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .94);
+}
+
+.age-gate[hidden] {
+  display: none;
+}
+
+.age-box {
+  width: min(100%, 440px);
+  padding: 42px 32px;
+  border-top: 5px solid var(--orange);
+  border-radius: 20px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+
+.age-box h2 {
+  margin: 0 0 15px;
+  color: var(--orange);
+  font-size: 30px;
+}
+
+.age-box p {
+  margin: 0 0 25px;
+  color: #555;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.age-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.age-actions button,
+.age-actions a {
+  display: inline-block;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.age-confirm {
+  background: var(--orange);
+  color: #fff;
+}
+
+.age-leave {
+  background: #e9eaec;
+  color: #333;
+}
+
+/* TOP BAR AND NAVIGATION */
+.announcement {
+  padding: 10px 20px;
+  background: #1c1c1c;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, .05);
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  max-width: 1280px;
+  margin: auto;
+  padding: 18px 25px;
+}
+
+.site-title {
+  flex: none;
+  color: #111;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.site-title span {
+  color: var(--orange);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nav-links a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: #fff1eb;
+  color: var(--orange);
+}
+
+.nav-links .basket-link {
+  background: #1c1c1c;
+  color: #fff;
+}
+
+.nav-links .basket-link:hover {
+  background: var(--orange);
+  color: #fff;
+}
+
+.basket-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 20px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 11px;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 25px 65px;
+}
+
+/* INTRO */
+.breadcrumb {
+  margin-bottom: 23px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--orange);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 35px;
+  overflow: hidden;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 12px 38px rgba(29, 38, 56, .06);
+}
+
+.hero-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 375px;
+  padding: 22px;
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 48% 45%, #fff 0%, #fff5f0 62%, #f6f1ef 100%);
+}
+
+.hero-image img {
+  display: block;
+  max-width: 100%;
+  max-height: 355px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .12));
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-radius: 30px;
+  background: #fff1eb;
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0 0 13px;
+  font-size: clamp(35px, 4vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+}
+
+.hero h1 span {
+  color: var(--orange);
+}
+
+.hero-description {
+  max-width: 460px;
+  margin: 0 0 25px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.hero-prices {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.price-panel {
+  min-width: 150px;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fafbfc;
+}
+
+.price-panel.deal {
+  border-color: #ffd4c3;
+  background: #fff4ee;
+}
+
+.price-panel small {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.price-panel strong {
+  color: var(--ink);
+  font-size: 25px;
+}
+
+.price-panel.deal strong {
+  color: var(--orange);
+}
+
+.mix-note {
+  margin: 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* OFFER PROGRESS */
+.offer-strip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+  margin: 23px 0 45px;
+  padding: 19px 22px;
+  border: 1px solid #f2e2d9;
+  border-radius: 16px;
+  background: #fffaf7;
+}
+
+.offer-strip strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+
+.offer-strip p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 7px;
+  margin-top: 11px;
+}
+
+.progress-dot {
+  width: 31px;
+  height: 7px;
+  border-radius: 8px;
+  background: #e4e5e8;
+}
+
+.progress-dot.filled {
+  background: var(--orange);
+}
+
+.offer-strip a {
+  display: inline-block;
+  padding: 12px 17px;
+  border-radius: 9px;
+  background: #1c1c1c;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.offer-strip a:hover {
+  background: var(--orange);
+}
+
+/* FLAVOURS */
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.section-head h2 {
+  margin: 0 0 7px;
+  font-size: 29px;
+  letter-spacing: -.7px;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.flavour-total {
+  flex: none;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: #fff;
+  color: #555;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.flavours-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.flavour-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(29, 38, 56, .035);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.flavour-card:hover {
+  transform: translateY(-3px);
+  border-color: #ffc9b2;
+  box-shadow: 0 12px 26px rgba(29, 38, 56, .09);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.flavour-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffe0d2;
+  border-radius: 11px;
+  background: #fff5f0;
+  color: var(--orange);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.card-type {
+  padding-top: 5px;
+  color: #858b94;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.flavour-card h3 {
+  flex: 1;
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-price {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.add-btn {
+  flex: none;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 9px;
+  background: #1c1c1c;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.add-btn:hover {
+  background: var(--orange);
+  transform: translateY(-1px);
+}
+
+.add-btn.added {
+  background: #167a48;
+}
+
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 500;
+  max-width: min(350px, calc(100vw - 44px));
+  padding: 14px 18px;
+  border-radius: 11px;
+  background: #1c1c1c;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+footer {
+  padding: 30px 20px;
+  border-top: 1px solid var(--line);
+  color: #7b8089;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (max-width: 1050px) {
+  .top-nav {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    width: 100%;
+  }
+
+  .flavours-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .top-nav {
+    gap: 12px;
+    padding: 15px 16px 10px;
+  }
+
+  .site-title {
+    font-size: 25px;
+  }
+
+  .nav-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 7px;
+    scrollbar-width: thin;
+  }
+
+  .nav-links a {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  main {
+    padding: 23px 16px 48px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 17px;
+  }
+
+  .hero-image {
+    min-height: 260px;
+  }
+
+  .hero-image img {
+    max-height: 245px;
+  }
+
+  .hero-copy {
+    padding: 0 5px 9px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .offer-strip {
+    grid-template-columns: 1fr;
+    margin-bottom: 35px;
+  }
+
+  .offer-strip a {
+    width: fit-content;
+  }
+
+  .flavours-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .flavour-card {
+    min-height: 185px;
+    padding: 14px;
+  }
+
+  .flavour-card h3 {
+    font-size: 15px;
+  }
+
+  .card-price {
+    font-size: 17px;
+  }
+
+  .add-btn {
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 390px) {
+  .flavours-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flavour-card {
+    min-height: 160px;
+  }
+}
+
+.card-img-wrap {
+  display: grid;
+  place-items: center;
+  height: 124px;
+  margin-bottom: 13px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #fff5f0;
+  overflow: hidden;
+}
+
+.card-img-wrap img {
+  display: block;
+  max-width: 100%;
+  max-height: 112px;
+  object-fit: contain;
+}
+
+
+/* VAPES4ALL DARK PURPLE THEME */
+:root {
+  --orange: #d000ff !important;
+  --orange-dark: #a900d6 !important;
+  --ink: #f5effa !important;
+  --muted: #b9aabd !important;
+  --line: #3c2b47 !important;
+  color-scheme: dark;
+}
+body {
+  background: radial-gradient(ellipse at 50% 0%, #21132b 0%, #100c15 48%, #09070d 100%) !important;
+  color: #f5effa !important;
+}
+header {
+  background: rgba(12, 9, 16, .97) !important;
+  border-bottom: 1px solid #392346 !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.4) !important;
+}
+.site-title { color: #fff !important; }
+.nav-links a { color: #e9dced !important; }
+.nav-links a:hover, .nav-links a.active {
+  background: #24132d !important; color: #ef63ff !important;
+}
+.nav-links .basket-link {
+  background: #24132d !important; border: 1px solid #8e19b6 !important; color: #fff !important;
+}
+.basket-number { background: #d000ff !important; color: #fff !important; }
+.announcement { background: #08060b !important; color: #eadcf0 !important; border-bottom: 1px solid #392346 !important; }
+main { color: #f5effa !important; }
+.breadcrumb, .breadcrumb a { color: #b9aabd !important; }
+.hero, .info-card, .form-card, .panel, .price-panel, .flavour-card, .offer-strip,
+.delivery-card, .flavour-total {
+  background: linear-gradient(155deg, #1b1221, #100b15) !important;
+  border-color: #493354 !important;
+  color: #f5effa !important;
+  box-shadow: 0 12px 34px rgba(0,0,0,.32) !important;
+}
+.hero-image, .card-img-wrap {
+  background: radial-gradient(circle, #302039, #17101e 75%) !important;
+}
+.eyebrow, .info-icon, .flavour-mark {
+  background: #2b1735 !important; border-color: #59316a !important; color: #ef63ff !important;
+}
+.hero h1, .page-heading h1, .section-head h2, .info-card h2, .form-card h2,
+.panel-heading h2, .flavour-card h3, .empty-basket h3, .item-name {
+  color: #fff !important;
+}
+.hero-description, .page-heading p, .section-head p, .info-card p, .form-intro,
+.form-help, .form-group label, .item-price, .delivery-note, .payment-note {
+  color: #c7b8ce !important;
+}
+.price-panel, .price-panel.deal { background: #1b1221 !important; border-color: #553462 !important; }
+.price-panel strong, .price-panel.deal strong, .card-price, .email-link { color: #ef63ff !important; }
+.offer-strip { background: #1b1122 !important; border-color: #543064 !important; }
+.offer-strip p, .offer-strip strong { color: #eee3f2 !important; }
+.offer-strip a, .add-btn, .send-button, .payment-button, .empty-basket a {
+  background: linear-gradient(100deg, #9200c8, #d000ff) !important;
+  color: #fff !important; border: 0 !important;
+}
+.offer-strip a:hover, .add-btn:hover, .send-button:hover, .payment-button:hover:not(:disabled) {
+  background: #ed42ff !important;
+}
+.flavour-card:hover { border-color: #a82ac7 !important; box-shadow: 0 15px 34px rgba(176,0,255,.16) !important; }
+.card-type, .flavour-total { color: #c8b5d0 !important; }
+footer { border-color: #392346 !important; color: #a995b2 !important; }
+.form-group input, .form-group textarea, input, textarea, select {
+  background: #0e0a13 !important; color: #f5effa !important; border-color: #51405b !important;
+}
+.form-group input:focus, .form-group textarea:focus, input:focus, textarea:focus, select:focus {
+  border-color: #d000ff !important; box-shadow: 0 0 0 3px rgba(208,0,255,.14) !important;
+}
+.panel-heading { background: #191020 !important; border-color: #3c2b47 !important; }
+.basket-item { border-color: #3c2b47 !important; }
+.quantity { border-color: #51405b !important; background: #0e0a13 !important; }
+.quantity button { background: #24172d !important; color: #fff !important; }
+.quantity span, .item-total, .summary-row { color: #f5effa !important; }
+.clear-basket { background: #21142a !important; color: #f08cff !important; border-color: #704084 !important; }
+.shop-links { border-color: #3c2b47 !important; }
+.shop-links a { background: #24172d !important; color: #eadcf0 !important; }
+.deal-details, .delivery-progress, .delivery-progress.free {
+  background: #1b2420 !important; border-color: #345544 !important; color: #bde6cb !important;
+}
+.total-row strong { color: #ef63ff !important; }
+.age-box { background: #17101e !important; border-color: #d000ff !important; color: #f5effa !important; }
+.age-box p { color: #c7b8ce !important; }
+.age-confirm { background: #b000e8 !important; color: #fff !important; }
+.age-leave { background: #302538 !important; color: #fff !important; }
+.toast { background: #24132d !important; border: 1px solid #8e19b6 !important; color: #fff !important; }
+
+</style>
+</head>
+
+<body>
+
+<div class="age-gate" id="ageGate" hidden>
+  <div class="age-box">
+    <h2>18+ ONLY</h2>
+    <p>This website contains nicotine products.<br>You must be aged 18 or over to enter.</p>
+    <div class="age-actions">
+      <button class="age-confirm" type="button" id="confirmAge">I Am 18+</button>
+      <a class="age-leave" href="https://www.google.com/">Under 18 — Leave</a>
+    </div>
+  </div>
+</div>
+
+<div class="announcement">FREE DPD TRACKED DELIVERY ON ORDERS £23+</div>
+
+<header>
+  <div class="top-nav">
+    <a class="site-title" href="index.html">VAPES<span>4ALL</span></a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="dojo-units.html">Dojo Units</a>
+      <a href="dojo-pods.html">Dojo Pods</a>
+      <a href="ultra-units.html">Ultra Units</a>
+      <a href="ultra-pods.html">Ultra Pods</a>
+      <a href="hayati-rubik-7k.html" class="active" aria-current="page">Rubik 7K Kit</a>
+      <a href="hayati-6k.html">Hayati 6K Pods</a>
+      <a href="ske-6k.html">SKE 6K</a>
+      <a href="checkout.html" class="basket-link">
+        Basket / Checkout <span class="basket-number" id="basketCount">0</span>
+      </a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="breadcrumb"><a href="index.html">Home</a> / Hayati Rubik 7K Kit</div>
+
+  <section class="hero" aria-labelledby="pageTitle">
+    <div class="hero-image">
+      <img src="https://vapesquard.co.uk/cdn/shop/files/Hayati-Rubik-7000-Disposable-Vape-Kit-All-Flavours.png?v=1739801641&width=600" alt="Hayati Pro Max 6K units">
+    </div>
+
+    <div class="hero-copy">
+      <span class="eyebrow">Choose your flavours</span>
+      <h1 id="pageTitle">Hayati Pro Max <span>6K Units</span></h1>
+      <p class="hero-description">
+        Choose from all 9 flavours. Mix and match any flavours: any 2 units for £15 or any 3 units for £25.
+      </p>
+
+      <div class="hero-prices">
+        <div class="price-panel">
+          <small>Single unit</small>
+          <strong>£8.99</strong>
+        </div>
+        <div class="price-panel deal">
+          <small>Any 2 for £15 · Any 3 for £25</small>
+          <strong>£15 / £25</strong>
+        </div>
+      </div>
+
+      <p class="mix-note">Mix different flavours or choose more than one of the same flavour.</p>
+    </div>
+  </section>
+
+  <section class="offer-strip" aria-label="Mix and match offer progress">
+    <div>
+      <strong id="dealHeading">Any 2 for £15 · Any 3 for £25</strong>
+      <p id="dealMessage">Your flavours can be mixed and matched.</p>
+      <div class="progress-dots" id="progressDots" aria-hidden="true"></div>
+    </div>
+    <a href="checkout.html">View basket →</a>
+  </section>
+
+  <section aria-labelledby="flavoursTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="flavoursTitle">Find your flavour</h2>
+        <p>Tap “Add +” for each unit you want. You can add the same flavour more than once.</p>
+      </div>
+      <span class="flavour-total">9 flavours</span>
+    </div>
+
+    <div class="flavours-grid" id="flavoursGrid"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<footer>Vapes4All © 2026 | 18+ Only | All Rights Reserved</footer>
+
+<script>
+const flavours = [
+  "Fresh Mint",
+  "Summer Dream",
+  "Blueberry Raspberry",
+  "Mr Blue",
+  "Hubba Bubba",
+  "Vim Ice",
+  "Strawberry Kiwi",
+  "Strawberry Raspberry Ice",
+  "Lemon Cola Ice"
+];
+
+const flavourImages = {
+  "Fresh Mint": "https://vapesquard.co.uk/cdn/shop/files/Fresh-Mint-Hayati-Rubik-7000-Disposable-Vape-Kit.png?v=1739801641&width=600",
+  "Summer Dream": "https://vapesquard.co.uk/cdn/shop/files/Summer-Dream-Hayati-Rubik-7000-Disposable-Vape-Kit.png?v=1739801641&width=600",
+  "Blueberry Raspberry": "https://vapesquard.co.uk/cdn/shop/files/Blueberry-Raspberry-Hayati-Rubik-7000-Disposable-Vape-Kit.png?v=1739801641&width=600",
+  "Mr Blue": "https://vapesquard.co.uk/cdn/shop/files/Mr-Blue-Hayati-Rubik-7000-Disposable-Vape-Kit.png?v=1739801641&width=600",
+  "Hubba Bubba": "https://vapesquard.co.uk/cdn/shop/files/H-Bubba-Hayati-Rubik-7000-Disposable-Vape-Kit.png?v=1739801641&width=600",
+  "Vim Ice": "https://vapesquard.co.uk/cdn/shop/files/Vim-Ice-Hayati-Rubik-7000-Disposable-Vape-Kit.png?v=1739801641&width=600",
+  "Strawberry Kiwi": "https://vapesquard.co.uk/cdn/shop/files/Strawberry-Kiwi-Hayati-Rubik-7000-Disposable-Vape-Kit.png?v=1739801641&width=600",
+  "Strawberry Raspberry Ice": "https://vapesquard.co.uk/cdn/shop/files/Strawberry-Raspberry-Ice-Hayati-Rubik-7000-Disposable-Vape-Kit.png?v=1739801641&width=600",
+  "Lemon Cola Ice": "https://vapesquard.co.uk/cdn/shop/files/Lemon-Cola-Hayati-Rubik-7000-Disposable-Vape-Kit.png?v=1739801641&width=600"
+};
+
+const basketKey = "vapes4all_basket";
+let toastTimer;
+
+function getBasket() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(basketKey) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function getHayatiUnitCount(basket) {
+  return basket.reduce((total, item) => {
+    const name = String(item.name || "");
+    if (!name.startsWith("Hayati Rubik 7K Kit — ")) return total;
+    return total + (Number(item.qty) || 0);
+  }, 0);
+}
+
+function updateBasketDisplay() {
+  const basket = getBasket();
+
+  const totalItems = basket.reduce(
+    (total, item) => total + (Number(item.qty) || 0),
+    0
+  );
+
+  document.getElementById("basketCount").textContent = totalItems;
+
+  const count = getHayatiUnitCount(basket);
+
+  const dots = document.querySelectorAll(".progress-dot");
+  dots.forEach((dot, index) => {
+    dot.classList.toggle("filled", index < (count % 3));
+  });
+
+  const heading = document.getElementById("dealHeading");
+  const message = document.getElementById("dealMessage");
+
+  if (count === 0) {
+    heading.textContent = "Any 2 for £15 · Any 3 for £25";
+    message.textContent = "Your flavours can be mixed and matched.";
+  } else {
+    const triples = Math.floor(count / 3);
+    const remainder = count % 3;
+    heading.textContent =
+      count + (count === 1 ? " unit" : " units") +
+      (triples > 0
+        ? " — " + triples + " triple deal" + (triples === 1 ? "" : "s") + " at £25"
+        : "");
+    message.textContent =
+      remainder === 0
+        ? "Group of 3 priced at £25. Add more units to build another deal."
+        : remainder === 1
+          ? "Add 2 more for a £15 pair, or 3 more for a £25 triple."
+          : "These 2 make a £15 pair; add 1 more for a £25 triple.";
+  }
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.hidden = false;
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 2600);
+}
+
+function addToBasket(flavour, button) {
+  const basket = getBasket();
+  const name = "Hayati Rubik 7K Kit — " + flavour;
+  const existing = basket.find(item => item.name === name);
+
+  if (existing) {
+    existing.qty = (Number(existing.qty) || 0) + 1;
+  } else {
+    basket.push({ name: name, price: 8.99, qty: 1 });
+  }
+
+  localStorage.setItem(basketKey, JSON.stringify(basket));
+  updateBasketDisplay();
+  showToast(flavour + " added to your basket");
+
+  button.textContent = "Added ✓";
+  button.classList.add("added");
+
+  setTimeout(() => {
+    button.textContent = "Add +";
+    button.classList.remove("added");
+  }, 1100);
+}
+
+function createProgressDots() {
+  const container = document.getElementById("progressDots");
+
+  for (let i = 0; i < 3; i++) {
+    const dot = document.createElement("span");
+    dot.className = "progress-dot";
+    container.appendChild(dot);
+  }
+}
+
+function createFlavourCards() {
+  const grid = document.getElementById("flavoursGrid");
+
+  flavours.forEach(flavour => {
+    const card = document.createElement("article");
+    card.className = "flavour-card";
+
+    const imgWrap = document.createElement("div");
+    imgWrap.className = "card-img-wrap";
+
+    const img = document.createElement("img");
+    img.src = flavourImages[flavour];
+    img.alt = flavour + " Hayati Rubik 7K full kit";
+    img.loading = "lazy";
+
+    const mark = document.createElement("span");
+    mark.className = "flavour-mark";
+    mark.hidden = true;
+    mark.textContent = flavour.charAt(0).toUpperCase();
+
+    img.addEventListener("error", () => {
+      img.style.display = "none";
+      mark.hidden = false;
+    });
+
+    imgWrap.append(img, mark);
+
+    const title = document.createElement("h3");
+    title.textContent = flavour;
+
+    const bottom = document.createElement("div");
+    bottom.className = "card-bottom";
+
+    const price = document.createElement("span");
+    price.className = "card-price";
+    price.textContent = "£8.99";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "add-btn";
+    button.textContent = "Add +";
+    button.setAttribute("aria-label", "Add " + flavour + " Hayati 6K unit to basket");
+    button.addEventListener("click", () => addToBasket(flavour, button));
+
+    bottom.append(price, button);
+    card.append(imgWrap, title, bottom);
+    grid.appendChild(card);
+  });
+}
+
+const ageGate = document.getElementById("ageGate");
+
+if (localStorage.getItem("ageVerified") !== "true") {
+  ageGate.hidden = false;
+}
+
+document.getElementById("confirmAge").addEventListener("click", () => {
+  localStorage.setItem("ageVerified", "true");
+  ageGate.hidden = true;
+});
+
+createProgressDots();
+createFlavourCards();
+updateBasketDisplay();
+
+window.addEventListener("storage", updateBasketDisplay);
+</script>
+
+</body>
+</html>
