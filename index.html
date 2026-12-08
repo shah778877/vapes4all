@@ -811,9 +811,47 @@ input::placeholder, textarea::placeholder { color: #b9aabd !important; }
 }
 
 
-/* Match the lower-row product images to the same scale as the first four cards.
-   The previous scale reduction made the Hayati Pro Max 6K unit look too small. */
-.product-grid > .product-card .product-img { transform: none; }
+/* HOMEPAGE PRODUCT GRID — every product tile uses the same width */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+  max-width: 1200px;
+}
+.product-grid > .product-card,
+.product-grid > .product-card:nth-child(5),
+.product-grid > .product-card:last-child {
+  grid-column: auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  justify-self: stretch;
+}
+.product-grid > .product-card .product-img {
+  transform: none;
+}
+.product-card {
+  min-width: 0;
+  width: 100%;
+}
+.product-image-wrap {
+  width: 100%;
+  flex: 0 0 285px;
+}
+@media (max-width: 850px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-image-wrap {
+    flex-basis: 275px;
+  }
+}
 </style>
 </head>
 
