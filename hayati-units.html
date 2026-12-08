@@ -425,8 +425,27 @@ main {
 
 .flavours-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+.flavours-grid > .flavour-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 250px;
+  padding: 18px;
+}
+.flavours-grid .card-img-wrap {
+  width: 100%;
+  height: 145px;
+  flex: 0 0 145px;
+}
+.flavours-grid .card-img-wrap img {
+  max-width: 100%;
+  max-height: 129px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .flavour-card {
@@ -555,7 +574,7 @@ footer {
   }
 
   .flavours-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -618,7 +637,14 @@ footer {
 
   .flavours-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
+    gap: 13px;
+  }
+  .flavours-grid > .flavour-card {
+    min-height: 235px;
+  }
+  .flavours-grid .card-img-wrap {
+    height: 130px;
+    flex-basis: 130px;
   }
 
   .flavour-card {
@@ -642,6 +668,9 @@ footer {
 @media (max-width: 390px) {
   .flavours-grid {
     grid-template-columns: 1fr;
+  }
+  .flavours-grid > .flavour-card {
+    min-height: 215px;
   }
 
   .flavour-card {
