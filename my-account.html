@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account | Vapes4All</title>
+<style>
+:root{color-scheme:dark;--purple:#d000ff;--bg:#09070e;--panel:#171020;--line:#493354;--muted:#c2b5cc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#21132b 0%,#100c15 48%,#09070d 100%);color:#f5effa;font-family:Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:10;background:rgba(12,9,16,.97);border-bottom:1px solid #392346}.top-nav{max-width:1280px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.site-title{font-size:28px;font-weight:900;color:#fff;text-decoration:none}.site-title span{color:var(--purple)}.nav-links{display:flex;gap:6px;overflow-x:auto;max-width:100%}.nav-links a{white-space:nowrap;padding:9px 11px;border-radius:8px;color:#f5effa;text-decoration:none;font-size:13px;font-weight:700}.nav-links a:hover,.nav-links a.active{background:#59246f}
+main{max-width:1040px;margin:45px auto;padding:0 20px 55px}.intro{text-align:center;margin-bottom:28px}.intro h1{font-size:clamp(32px,5vw,48px);margin:0 0 10px}.intro p{color:var(--muted);line-height:1.6;margin:0}.account-layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:20px}.panel{background:linear-gradient(145deg,#21142b,#120d19);border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 12px 35px #0005}.panel h2{margin:0 0 18px;font-size:22px}.field{margin-bottom:14px}.field label{display:block;margin-bottom:6px;font-size:13px;font-weight:700;color:#e9dff0}.field input{width:100%;padding:13px;border:1px solid #574064;border-radius:9px;background:#100b17;color:#fff;font-size:15px}.field input:focus{outline:2px solid #a82ac7;border-color:#d000ff}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{width:100%;border:0;border-radius:9px;padding:13px 16px;background:linear-gradient(90deg,#8b00c9,#d000ff);color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:4px}.btn.secondary{background:#30213a;border:1px solid #624875}.btn:disabled{opacity:.5;cursor:not-allowed}.switch{display:flex;gap:8px;margin-bottom:18px}.switch button{flex:1;padding:10px;border:1px solid #624875;border-radius:8px;background:#100b17;color:#eee;cursor:pointer;font-weight:700}.switch button.active{background:#59246f;border-color:#b53bd5}.message{padding:12px;border-radius:9px;background:#100b17;border:1px solid #493354;color:#e8d8f0;line-height:1.5;font-size:13px;margin-bottom:15px}.message.error{border-color:#a64b62;color:#ffc4d0}.message.good{border-color:#38865d;color:#c7f3d8}.hidden{display:none!important}.account-meta{color:var(--muted);font-size:13px;line-height:1.6}.footer{text-align:center;color:#9f93a8;font-size:12px;margin-top:30px}
+@media(max-width:760px){.account-layout{grid-template-columns:1fr}.top-nav{align-items:flex-start}.nav-links{width:100%}.panel{padding:20px}}@media(max-width:420px){.two{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<header><div class="top-nav"><a class="site-title" href="index.html">Vapes<span>4All</span></a><nav class="nav-links" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="hayati-rubik-7k.html">Rubik 7K Kit</a><a href="dojo-units.html">Dojo Units</a><a href="dojo-pods.html">Dojo Pods</a><a href="ultra-units.html">Ultra Units</a><a href="ultra-pods.html">Ultra Pods</a><a href="hayati-units.html">Hayati 6K Units</a><a href="hayati-6k.html">Hayati 6K Pods</a><a href="ske-6k.html">SKE 6K</a><a href="contact.html">Contact</a><a href="checkout.html">Basket / Checkout</a><a class="active" href="account.html" aria-current="page">My Account</a>
+</nav></div></header>
+<main>
+<section class="intro"><h1>My Account</h1><p>Sign in or create your Vapes4All customer account.<br>Your account details are private and protected by secure sign-in.</p></section>
+<div id="setupNotice" class="message hidden"></div>
+<div id="status" class="message hidden" role="status" aria-live="polite"></div>
+<div id="authLayout" class="account-layout">
+<section class="panel">
+<h2>Welcome back</h2>
+<div class="switch"><button id="loginTab" class="active" type="button">Sign in</button><button id="registerTab" type="button">Create account</button></div>
+<form id="authForm">
+<div id="nameField" class="field hidden"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" maxlength="100"></div>
+<div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" required></div>
+<button id="submitAuth" class="btn" type="submit">Sign in</button>
+</form>
+<button id="forgotPassword" class="btn secondary" type="button" style="margin-top:12px">Forgot password?</button>
+<p class="account-meta">New accounts receive an email verification link. Please verify your email before saving account details.</p>
+</section>
+<section id="profilePanel" class="panel hidden">
+<h2>Your details</h2><p id="signedInAs" class="account-meta"></p>
+<div id="verifyNotice" class="message hidden">Please verify your email address before saving your details. Check your inbox, then use the button below.</div>
+<button id="resendVerify" class="btn secondary hidden" type="button">Resend verification email</button>
+<form id="profileForm" class="hidden">
+<div class="two"><div class="field"><label for="firstName">First name</label><input id="firstName" autocomplete="given-name" maxlength="60" required></div><div class="field"><label for="lastName">Last name</label><input id="lastName" autocomplete="family-name" maxlength="60" required></div></div>
+<div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" maxlength="30"></div>
+<div class="field"><label for="address1">Address line 1</label><input id="address1" autocomplete="address-line1" maxlength="120" required></div>
+<div class="field"><label for="address2">Address line 2 (optional)</label><input id="address2" autocomplete="address-line2" maxlength="120"></div>
+<div class="two"><div class="field"><label for="town">Town / city</label><input id="town" autocomplete="address-level2" maxlength="80" required></div><div class="field"><label for="postcode">Postcode</label><input id="postcode" autocomplete="postal-code" maxlength="12" required></div></div>
+<button class="btn" type="submit">Save my details</button>
+</form>
+<div id="profileSaved" class="message good hidden">Your details have been saved to your account.</div>
+<button id="editDetails" class="btn secondary hidden" type="button">Edit my details</button>
+<button id="signOut" class="btn secondary" type="button" style="margin-top:12px">Sign out</button>
+</section>
+</div>
+<p class="footer">Vapes4All © 2026 · Customer accounts</p>
+</main>
+<script>
+/* Immediate feedback even if the Firebase module fails to load. */
+document.getElementById("forgotPassword").addEventListener("click", function () {
+  const status = document.getElementById("status");
+  const email = document.getElementById("email").value.trim();
+  if (!email) {
+    status.textContent = "Enter your account email address above first, then tap Forgot password again.";
+    status.className = "message error";
+    document.getElementById("email").focus();
+  } else {
+    status.textContent = "Connecting to the password reset service…";
+    status.className = "message";
+  }
+});
+window.addEventListener("error", function (event) {
+  if (event && event.message) {
+    const status = document.getElementById("status");
+    status.textContent = "The account service did not load correctly. Please refresh the page. If it still happens, contact us so we can fix it.";
+    status.className = "message error";
+  }
+});
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, signOut, updateProfile, reload, getIdToken } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const setupNotice=document.getElementById("setupNotice");
+const statusBox=document.getElementById("status");
+const authLayout=document.getElementById("authLayout");
+const profilePanel=document.getElementById("profilePanel");
+const authForm=document.getElementById("authForm");
+const profileForm=document.getElementById("profileForm");
+let mode="login", auth=null, db=null, currentUser=null;
+
+function message(text,type=""){statusBox.textContent=text;statusBox.className="message"+(type?" "+type:"");statusBox.classList.remove("hidden");}
+function clearMessage(){statusBox.classList.add("hidden");}
+function friendlyError(error){
+ const map={"auth/email-already-in-use":"That email address already has an account.","auth/invalid-email":"Please enter a valid email address.","auth/weak-password":"Please choose a password with at least 8 characters.","auth/invalid-credential":"Email or password is incorrect.","auth/too-many-requests":"Too many attempts. Please wait a little and try again.","auth/network-request-failed":"Network problem. Please check your connection."};
+ return map[error.code]||"Sorry, we couldn't complete that. Please check your details and try again.";
+}
+function setMode(next){mode=next;document.getElementById("loginTab").classList.toggle("active",mode==="login");document.getElementById("registerTab").classList.toggle("active",mode==="register");document.getElementById("nameField").classList.toggle("hidden",mode!=="register");document.getElementById("submitAuth").textContent=mode==="login"?"Sign in":"Create account";document.getElementById("password").autocomplete=mode==="login"?"current-password":"new-password";clearMessage();}
+document.getElementById("loginTab").addEventListener("click",()=>setMode("login"));
+document.getElementById("registerTab").addEventListener("click",()=>setMode("register"));
+document.getElementById("forgotPassword").addEventListener("click",async(event)=>{event.preventDefault();const button=document.getElementById("forgotPassword");const email=document.getElementById("email").value.trim();clearMessage();if(!auth){message("The account service has not connected. Please refresh this page and try again. If it continues, contact us so we can fix the connection.","error");return;}if(!email){message("Please enter the email address for your account in the box above, then tap Forgot password again.","error");document.getElementById("email").focus();return;}button.disabled=true;button.textContent="Sending reset email…";message("Requesting your password reset email…");try{await sendPasswordResetEmail(auth,email);message("Password reset email requested for "+email+". Check your inbox and spam/junk folder. The link will let you choose a new password.","good");}catch(e){const details={ "auth/user-not-found":"We couldn't find an account for that email address. Check the spelling and try again.","auth/invalid-email":"That email address doesn't look valid. Please check it.","auth/missing-email":"Enter your email address first.","auth/too-many-requests":"Too many reset attempts. Please wait a while before trying again.","auth/network-request-failed":"The connection failed. Check your internet connection and try again.","auth/unauthorized-continue-uri":"Firebase needs its authorised website domains checked before password resets can be sent."};message(details[e.code]||("Password reset failed ("+(e.code||"unknown error")+"). "+(e.message||"Please try again.")),"error");}finally{button.disabled=false;button.textContent="Forgot password?";}});
+authForm.addEventListener("submit",async e=>{e.preventDefault();if(!auth)return;clearMessage();const email=document.getElementById("email").value.trim();const password=document.getElementById("password").value;const button=document.getElementById("submitAuth");button.disabled=true;try{if(mode==="register"){const name=document.getElementById("fullName").value.trim();if(!name)throw {code:"auth/invalid-name"};const credential=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(credential.user,{displayName:name});await sendEmailVerification(credential.user);document.getElementById("password").value="";document.getElementById("fullName").value="";document.getElementById("email").value="";message("Account created successfully. A verification email has been sent to "+email+". Check your inbox and spam folder. Your password has been cleared from this form.","good");}else{await signInWithEmailAndPassword(auth,email,password);document.getElementById("password").value="";message("You're signed in.","good");}}catch(err){message(err.code==="auth/invalid-name"?"Please enter your full name.":friendlyError(err),"error");}finally{button.disabled=false;}});
+async function loadProfile(user){const ref=doc(db,"customers",user.uid);const snap=await getDoc(ref);if(snap.exists()){const d=snap.data();for(const [id,key] of [["firstName","firstName"],["lastName","lastName"],["phone","phone"],["address1","address1"],["address2","address2"],["town","town"],["postcode","postcode"]])document.getElementById(id).value=d[key]||"";}else if(user.displayName){const parts=user.displayName.trim().split(/\s+/);document.getElementById("firstName").value=parts.shift()||"";document.getElementById("lastName").value=parts.join(" ");}}
+document.getElementById("resendVerify").addEventListener("click",async()=>{try{await sendEmailVerification(currentUser);message("Verification email sent again.","good");}catch(e){message(friendlyError(e),"error");}});
+function showSavedProfile(){profileForm.reset();profileForm.classList.add("hidden");document.getElementById("profileSaved").classList.remove("hidden");document.getElementById("editDetails").classList.remove("hidden");}
+document.getElementById("editDetails").addEventListener("click",()=>{document.getElementById("profileSaved").classList.add("hidden");document.getElementById("editDetails").classList.add("hidden");profileForm.classList.remove("hidden");});
+profileForm.addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||!currentUser.emailVerified)return;const data={firstName:document.getElementById("firstName").value.trim(),lastName:document.getElementById("lastName").value.trim(),phone:document.getElementById("phone").value.trim(),address1:document.getElementById("address1").value.trim(),address2:document.getElementById("address2").value.trim(),town:document.getElementById("town").value.trim(),postcode:document.getElementById("postcode").value.trim(),updatedAt:new Date().toISOString()};try{await setDoc(doc(db,"customers",currentUser.uid),data,{merge:true});showSavedProfile();message("Your details have been saved securely.","good");}catch(e){message("Couldn't save your details. Please check that Firestore is enabled and the security rules are installed.","error");}});
+document.getElementById("signOut").addEventListener("click",()=>signOut(auth).then(()=>{message("You've signed out.","good");}).catch(e=>message(friendlyError(e),"error")));
+const configReady=firebaseConfig&&firebaseConfig.apiKey&&firebaseConfig.authDomain&&firebaseConfig.projectId&&firebaseConfig.appId;
+if(!configReady){setupNotice.textContent="Firebase still needs connecting. The account page is ready, but customer registration and sign-in will switch on once your Firebase project details are added and Email/Password sign-in and Firestore are enabled.";setupNotice.classList.remove("hidden");document.getElementById("submitAuth").disabled=true;document.getElementById("forgotPassword").disabled=true;}
+else{try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){authLayout.classList.remove("hidden");profilePanel.classList.add("hidden");profileForm.reset();document.getElementById("profileSaved").classList.add("hidden");document.getElementById("editDetails").classList.add("hidden");return;}authLayout.classList.add("hidden");profilePanel.classList.remove("hidden");document.getElementById("signedInAs").textContent="Signed in as "+user.email;try{await reload(user);if(user.emailVerified)await getIdToken(user,true);}catch(e){console.warn("Could not refresh account session:",e);}const verified=user.emailVerified;document.getElementById("verifyNotice").classList.toggle("hidden",verified);document.getElementById("resendVerify").classList.toggle("hidden",verified);profileForm.classList.toggle("hidden",!verified);if(verified)loadProfile(user).then(()=>{const savedFields=["firstName","lastName","phone","address1","address2","town","postcode"];if(savedFields.some(id=>document.getElementById(id).value.trim()))showSavedProfile();}).catch(e=>{console.error("Customer profile load failed:",e);const code=e&&e.code?e.code:"unknown";let detail="Could not load your saved details ("+code+"). ";if(code==="permission-denied")detail+="Firestore has blocked access. Check that the customer security rules are published and that this account's email is verified.";else if(code==="unavailable"||code==="failed-precondition")detail+="Firestore is unavailable or the database needs checking.";else detail+=(e&&e.message?e.message:"Please refresh and try again.");message(detail,"error");});});}catch(e){setupNotice.textContent="Firebase configuration could not be loaded. Please check the project settings.";setupNotice.classList.remove("hidden");document.getElementById("submitAuth").disabled=true;}}
+</script>
+</body>
+</html>
