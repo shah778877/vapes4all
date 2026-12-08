@@ -810,6 +810,14 @@ input::placeholder, textarea::placeholder { color: #b9aabd !important; }
   color: #fff !important;
 }
 
+
+/* Give the four lower-row homepage product images a little more breathing room */
+@media (min-width: 471px) {
+  .product-grid > .product-card:nth-child(n+5) .product-img { transform: scale(.88); }
+}
+@media (max-width: 470px) {
+  .product-grid > .product-card:nth-child(n+5) .product-img { transform: scale(.92); }
+}
 </style>
 </head>
 
@@ -837,13 +845,13 @@ input::placeholder, textarea::placeholder { color: #b9aabd !important; }
     <a class="site-title" href="index.html">Vapes<span>4All</span></a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="hayati-rubik-7k.html">Rubik 7K Kit</a>
       <a href="dojo-units.html">Dojo Units</a>
       <a href="dojo-pods.html">Dojo Pods</a>
       <a href="ultra-units.html">Ultra Units</a>
       <a href="ultra-pods.html">Ultra Pods</a>
       <a href="hayati-units.html">Hayati 6K Units</a>
       <a href="hayati-6k.html">Hayati 6K Pods</a>
-      <a href="hayati-rubik-7k.html">Rubik 7K Kit</a>
       <a href="ske-6k.html">SKE 6K</a>
       <a href="contact.html">Contact</a>
       <a href="checkout.html" class="basket-link">Basket / Checkout <span class="basket-number" id="basketCount">0</span></a>
